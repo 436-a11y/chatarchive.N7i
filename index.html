@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat Archive</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>Chat Archive</h1>
+    <p>채팅 기록을 깔끔한 이미지로 정리하고 저장하세요.</p>
+  </div>
+  <div class="top-actions">
+    <button id="themeBtn" class="ghost-btn" type="button">🌙 테마</button>
+    <button id="clearBtn" class="ghost-btn danger" type="button">초기화</button>
+  </div>
+</header>
+
+<main class="layout">
+<section class="panel editor-panel">
+  <div class="panel-title">
+    <div><h2>본문 입력</h2><span>정리할 내용을 입력하세요.</span></div>
+    <span id="charCount" class="counter">0자</span>
+  </div>
+
+  <div class="form-row">
+    <label for="titleInput">문서 제목</label>
+    <input id="titleInput" type="text" placeholder="예: 캐릭터 대화 기록">
+  </div>
+
+  <div class="form-row">
+    <label for="subtitleInput">소제목 <small>(선택)</small></label>
+    <input id="subtitleInput" type="text" placeholder="예: 2000.00.00">
+  </div>
+
+  <div class="form-row">
+    <label for="sourceInput">출처 / 링크 <small>(선택)</small></label>
+    <input id="sourceInput" type="text" placeholder="예: URL 또는 출처명">
+  </div>
+
+  <textarea id="chatInput" spellcheck="false" placeholder="정리할 본문을 입력하세요."></textarea>
+
+  <details class="document-settings">
+    <summary>문서 설정</summary>
+    <div class="settings-content">
+      <div class="export-size-controls font-size-controls">
+        <label for="bodyFontSizeSelect">본문 글자 크기</label>
+        <div class="typography-inputs">
+          <select id="bodyFontSizeSelect" class="size-select" aria-label="본문 글자 크기 선택">
+            <option value="13">작게 (13px)</option>
+            <option value="15" selected>보통 (15px)</option>
+            <option value="17">크게 (17px)</option>
+            <option value="19">아주 크게 (19px)</option>
+          </select>
+          <label class="control-label" for="bodyFontFamilySelect">글꼴</label>
+          <select id="bodyFontFamilySelect" class="size-select" aria-label="본문 글꼴 선택">
+            <option value="serif" selected>명조</option>
+            <option value="sans">고딕</option>
+            <option value="mono">고정폭</option>
+          </select>
+          <label class="control-label" for="bodyTextColorInput">글자색</label>
+          <input id="bodyTextColorInput" class="color-input" type="color" value="#202124" aria-label="본문 글자색 선택">
+        </div>
+      </div>
+      <div class="export-size-controls alignment-controls">
+        <span class="control-title">본문 정렬</span>
+        <div class="alignment-groups">
+          <div class="alignment-group" role="group" aria-label="본문 가로 정렬">
+            <button class="alignment-btn active" type="button" data-align-type="horizontal" data-align-value="left" aria-label="왼쪽 정렬">왼쪽</button>
+            <button class="alignment-btn" type="button" data-align-type="horizontal" data-align-value="center" aria-label="가운데 정렬">가운데</button>
+            <button class="alignment-btn" type="button" data-align-type="horizontal" data-align-value="right" aria-label="오른쪽 정렬">오른쪽</button>
+          </div>
+          <div class="alignment-group" role="group" aria-label="본문 세로 정렬">
+            <button class="alignment-btn active" type="button" data-align-type="vertical" data-align-value="top" aria-label="위쪽 정렬">위</button>
+            <button class="alignment-btn" type="button" data-align-type="vertical" data-align-value="center" aria-label="세로 가운데 정렬">가운데</button>
+            <button class="alignment-btn" type="button" data-align-type="vertical" data-align-value="bottom" aria-label="아래쪽 정렬">아래</button>
+          </div>
+        </div>
+      </div>
+      <div class="export-size-controls background-controls">
+        <label for="backgroundColorInput">문서 배경</label>
+        <div class="background-inputs">
+          <input id="backgroundColorInput" class="color-input" type="color" value="#ffffff" aria-label="문서 배경색 선택">
+          <div class="color-swatches" aria-label="배경색 샘플">
+            <button class="color-swatch" type="button" data-color="#ffffff" style="--swatch-color:#ffffff" aria-label="화이트" title="화이트"></button>
+            <button class="color-swatch" type="button" data-color="#000000" style="--swatch-color:#000000" aria-label="블랙" title="블랙"></button>
+            <button class="color-swatch" type="button" data-color="#eaeaea" style="--swatch-color:#eaeaea" aria-label="밝은 회색" title="밝은 회색"></button>
+            <button class="color-swatch" type="button" data-color="#ddd1c4" style="--swatch-color:#ddd1c4" aria-label="베이지" title="베이지"></button>
+          </div>
+          <label class="file-input-label" for="backgroundImageInput">배경 이미지 추가</label>
+          <input id="backgroundImageInput" class="file-input" type="file" accept="image/*" aria-label="문서 배경 이미지 선택">
+        </div>
+      </div>
+      <div class="export-size-controls image-display-controls">
+        <label for="backgroundOpacityInput">이미지 투명도</label>
+        <div class="image-display-inputs">
+          <input id="backgroundOpacityInput" type="range" min="0" max="100" step="1" value="100" aria-label="배경 이미지 투명도">
+          <output id="backgroundOpacityValue" for="backgroundOpacityInput">100%</output>
+          <label class="control-label" for="backgroundDisplaySelect">표시</label>
+          <select id="backgroundDisplaySelect" class="size-select" aria-label="배경 이미지 표시 방식">
+            <option value="cover" selected>채우기</option>
+            <option value="contain">맞춤</option>
+            <option value="auto">원본 크기</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <div class="button-row">
+    <button id="convertBtn" class="primary-btn" type="button">문서로 변환</button>
+    <button id="sampleBtn" class="secondary-btn" type="button">예시 불러오기</button>
+  </div>
+
+  <div class="help-box">
+    <strong>💡 입력 형식</strong>
+    <ul>
+      <li>빈 줄은 문단을 구분합니다.</li>
+      <li>마크다운 문법을 사용할 수 있습니다.</li>
+      <li>출처가 URL이면 출력본에서 클릭할 수 있는 링크로 표시됩니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="panel preview-panel">
+  <div class="panel-title">
+    <div><h2>문서 미리보기</h2><span id="messageCount"></span></div>
+    <div class="export-actions">
+      <button id="imageBtn" class="secondary-btn" type="button">이미지 저장</button>
+      <button id="copyImageBtn" class="secondary-btn" type="button">이미지 복사</button>
+    </div>
+  </div>
+
+  <article id="documentPreview" class="document">
+    <div class="empty-state">
+      <div class="empty-icon">💬</div>
+      <h3>아직 문서가 없습니다.</h3>
+      <p>왼쪽에 채팅 내용을 붙여넣고<br><b>문서로 변환</b>을 눌러주세요.</p>
+    </div>
+  </article>
+
+  <div class="preview-image-size-control export-size-controls">
+    <label for="imageSizeSelect">이미지 크기</label>
+    <div class="size-inputs">
+      <select id="imageSizeSelect" class="size-select" aria-label="이미지 크기 선택">
+        <option value="square">1:1 (1080 × 1080px)</option>
+        <option value="portrait" selected>3:4 (1200 × 1600px)</option>
+        <option value="story">9:16 (1080 × 1920px)</option>
+        <option value="banner">3:1 (1500 × 500px)</option>
+      </select>
+    </div>
+  </div>
+
+</section>
+</main>
+<footer>Chat Archive · 브라우저에서만 처리됩니다.</footer>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
